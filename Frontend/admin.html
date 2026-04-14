@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hope Apartment Finishing</title>
+    <link rel="stylesheet" href="css/style.css?v=1.3">
+    <link rel="stylesheet" href="css/admin.css?v=1.3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="admin-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">HOPE <span>ADMIN</span></div>
+                <p>Welcome back! Please login to manage your leads.</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="password">Admin Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="loginBtn">Login</button>
+                <div id="loginError" class="message-status error" style="margin-top: 1rem; display: none;">Invalid password</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="admin-screen" style="display: none;">
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">HOPE <span>ADMIN</span></div>
+                </div>
+                <ul class="sidebar-nav">
+                    <li class="nav-item active" data-target="leadsSection">
+                        <i class="fa-solid fa-envelope"></i> <span>Leads</span>
+                    </li>
+                    <li class="nav-item" data-target="unitsSection">
+                        <i class="fa-solid fa-house-chimney"></i> <span>Manage Units</span>
+                    </li>
+                    <li class="nav-item" data-target="financeSection">
+                        <i class="fa-solid fa-chart-line"></i> <span>Financials</span>
+                    </li>
+                    <li class="nav-item" data-target="configSection">
+                        <i class="fa-solid fa-gears"></i> <span>Configuration</span>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="logout-btn-sidebar"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </aside>
+
+            <main class="admin-main">
+                <!-- Navigation Bar for Header -->
+                <header class="admin-header">
+                    <div class="header-info">
+                        <h1 id="sectionTitle">Contact Leads</h1>
+                        <p id="sectionSubtitle">Manage your website inquiries</p>
+                    </div>
+                </header>
+
+                <div class="admin-container">
+                    <!-- LEADS SECTION -->
+                    <section id="leadsSection" class="dashboard-section active">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fa-solid fa-inbox"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="totalSubmissions">0</h3>
+                                    <p>Total Leads</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--accent);"><i class="fa-solid fa-envelope-open"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="unreadSubmissions">0</h3>
+                                    <p>Unread Messages</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-card">
+                            <div class="table-header">
+                                <h2>Inquiries</h2>
+                                <button id="refreshBtn" class="refresh-btn"><i class="fa-solid fa-rotate"></i></button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table id="submissionsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Status</th>
+                                            <th>Name</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="submissionsList"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- UNITS SECTION -->
+                    <section id="unitsSection" class="dashboard-section">
+                        <div class="table-header">
+                            <h2>Project Units</h2>
+                            <div class="project-tabs">
+                                <button class="tab-btn active" data-status="Active">Active</button>
+                                <button class="tab-btn" data-status="Inactive">Inactive</button>
+                            </div>
+                            <button id="addUnitBtn" class="btn-primary-small"><i class="fa-solid fa-plus"></i> New Unit</button>
+                        </div>
+                        <div class="units-grid" id="unitsGrid">
+                            <!-- Units loaded as cards -->
+                        </div>
+                    </section>
+
+                    <!-- FINANCE SECTION -->
+                    <section id="financeSection" class="dashboard-section">
+                        <div class="finance-overview">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-info">
+                                        <h3 id="totalIncome">$0.00</h3>
+                                        <p>Total Income</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-info">
+                                        <h3 id="totalExpenses" style="color: #ef4444;">$0.00</h3>
+                                        <p>Total Expenses</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONFIGURATION SECTION -->
+                    <section id="configSection" class="dashboard-section">
+                        <div class="admin-table-card">
+                            <div class="table-header">
+                                <h2>Installation Types</h2>
+                                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Manage the default finishing steps for all new projects.</p>
+                            </div>
+                            
+                            <div class="config-add-box" style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px dashed var(--glass-border);">
+                                <form id="addTypeForm" style="display: flex; gap: 1rem;">
+                                    <input type="text" id="newTypeName" placeholder="Enter new installation type (e.g., Smart Home Integration)" required style="flex-grow: 1;">
+                                    <button type="submit" class="btn-primary" style="padding: 0 2rem; height: 50px;">Add Type</button>
+                                </form>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Type Name</th>
+                                            <th style="text-align: right;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="configTypesList">
+                                        <!-- Configuration types loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content admin-modal">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3 id="msgName">Customer Name</h3>
+                <p id="msgDate">Date Submitted</p>
+            </div>
+            <div class="modal-body">
+                <div class="msg-item">
+                    <label>Email:</label>
+                    <span id="msgEmail">email@example.com</span>
+                </div>
+                <div class="msg-item">
+                    <label>Phone:</label>
+                    <span id="msgPhone">+20 123...</span>
+                </div>
+                <div class="msg-item">
+                    <label>Message:</label>
+                    <div id="msgContent" class="msg-text">
+                        The full message content goes here...
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="deleteMsgBtn" class="btn-delete">Delete Permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Unit Modal -->
+    <div id="unitModal" class="modal">
+        <div class="modal-content admin-modal">
+            <span class="close-modal" id="closeUnitModal">&times;</span>
+            <div class="modal-header">
+                <h3>Add New Project Unit</h3>
+                <p>Fill in the details below to register a new project</p>
+            </div>
+            <div class="modal-body">
+                <form id="unitForm">
+                    <div class="form-group">
+                        <label>Client Name</label>
+                        <input type="text" id="unitClientName" placeholder="e.g. Ahmed Mohamed" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="unitAddress" placeholder="e.g. 12 Nile St, Cairo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="unitPhone" placeholder="e.g. +20 100 123 4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Contract Value (EGP)</label>
+                        <input type="number" id="unitTotalValue" placeholder="e.g. 250000" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unit Details Modal (Premium) -->
+    <div id="unitDetailsModal" class="modal">
+        <div class="modal-content admin-modal" style="width: 1000px; max-width: 95%;">
+            <span class="close-modal" id="closeDetailsModal">&times;</span>
+            <div class="modal-header" style="text-align: left; padding: 2rem 3rem 1rem;">
+                <h3 id="detailUnitName" style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--accent-light);">Unit Name</h3>
+                <p id="detailUnitAddress" style="color: var(--text-muted); font-size: 1.1rem;"><i class="fa-solid fa-location-dot"></i> Unit Address</p>
+            </div>
+            
+            <div class="modal-body" style="padding: 0 3rem 3rem;">
+                <div class="details-layout" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; margin-top: 2rem;">
+                    
+                    <!-- Left: Installation Detailed Tracking -->
+                    <div class="details-section">
+                        <h4 style="color: var(--white); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-screwdriver-wrench"></i> Installation Records
+                        </h4>
+                        <div id="detailStepsList" class="steps-container">
+                            <!-- Premium Installation Cards loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Project Global Oversight -->
+                    <div class="details-section">
+                        <h4 style="color: var(--white); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-chart-pie"></i> Global Overview
+                        </h4>
+                        <div id="unitFinanceSummary" class="finance-summary-box" style="background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+                            <!-- Financial summary here -->
+                        </div>
+
+                        <div class="quick-actions" style="margin-top: 2rem;">
+                            <h4 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Direct Financial Entry</h4>
+                            <div class="add-finance-box">
+                                <input type="number" id="transAmount" placeholder="Amount (EGP)" style="width: 100%; margin-bottom: 0.8rem;">
+                                <select id="transType" style="width: 100%; margin-bottom: 0.8rem;">
+                                    <option value="Income">Payment Received</option>
+                                    <option value="Expense">General Expense</option>
+                                </select>
+                                <input type="text" id="transDesc" placeholder="Description/Note" style="width: 100%; margin-bottom: 1rem;">
+                                <button id="addTransBtn" class="btn-primary" style="width: 100%; padding: 1rem; border: none; cursor: pointer;">Post Transaction</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal (Custom instead of native confirm) -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content admin-modal confirm-box" style="width: 450px;">
+            <div class="modal-header" style="text-align: center; border: none; padding-bottom: 0;">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                <h3 id="confirmTitle" style="font-size: 1.5rem;">Are you sure?</h3>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 1.5rem 3rem;">
+                <p id="confirmMessage" style="color: var(--text-muted); font-size: 1rem;">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 1rem; padding: 2rem 3rem 3rem; border: none;">
+                <button id="confirmCancelBtn" class="btn-secondary" style="flex: 1; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--white);">Cancel</button>
+                <button id="confirmConfirmBtn" class="btn-primary" style="flex: 1; padding: 1rem; background: #ef4444 !important; color: white !important;">Confirm Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js?v=1.3"></script>
+    <script src="js/admin.js?v=1.3"></script>
+</body>
+</html>

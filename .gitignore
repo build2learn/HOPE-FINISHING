@@ -1,0 +1,34 @@
+# .NET Backend
+Backend/bin/
+Backend/obj/
+Backend/*.user
+Backend/appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Node / npm (if any)
+node_modules/
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build outputs
+publish/
+dist/
+
+# Secrets / Environment files
+.env
+.env.local
+appsettings.Production.json

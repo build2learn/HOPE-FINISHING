@@ -1,0 +1,6 @@
+@HopeFinishing.Backend_HostAddress = http://localhost:5188
+
+GET {{HopeFinishing.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
